@@ -102,16 +102,15 @@ const AdminPanelPage: React.FC = () => {
     try {
       const user = JSON.parse(localStorage.getItem("user") || "{}");
       const response = await fetch(
-        `http://127.0.0.1:8000/shipments/${orderId}/reject`,
+        `http://127.0.0.1:8000/shipments/${orderId}/reject?login=` +
+          user.login +
+          "&password=" +
+          user.password,
         {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            login: user.login,
-            password: user.password,
-          }),
         }
       );
 
@@ -134,16 +133,15 @@ const AdminPanelPage: React.FC = () => {
     try {
       const user = JSON.parse(localStorage.getItem("user") || "{}");
       const response = await fetch(
-        `http://127.0.0.1:8000/shipments/${orderId}`,
+        `http://127.0.0.1:8000/shipments/${orderId}?login=` +
+          user.login +
+          "&password=" +
+          user.password,
         {
           method: "DELETE",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            login: user.login,
-            password: user.password,
-          }),
         }
       );
 

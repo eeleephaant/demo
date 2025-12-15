@@ -46,11 +46,9 @@ const CreateOrderPage: React.FC = () => {
 
     try {
       const user = JSON.parse(localStorage.getItem("user") || "{}");
-      const departureDate = `${formData.date} ${formData.time}:00`; // Combine date and time
+      const departureDate = `${formData.date} ${formData.time}:00`;
 
-      // Map frontend type to backend type
-      const backendType =
-        formData.type === "Строительные материалы" ? "regular" : "fragile";
+      const backendType = formData.type === "Другое" ? "regular" : "fragile";
 
       const response = await fetch(
         "http://127.0.0.1:8000/shipments?login=" +
@@ -158,9 +156,7 @@ const CreateOrderPage: React.FC = () => {
                 required
               >
                 <option value="">Выберите тип груза</option>
-                <option value="Строительные материалы">
-                  Строительные материалы
-                </option>
+                <option value="Хрупкое">Хрупкое</option>
                 <option value="Другое">Другое</option>
               </select>
               {errors.type && <p className="form__error">{errors.type}</p>}

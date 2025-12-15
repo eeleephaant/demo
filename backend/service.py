@@ -59,7 +59,6 @@ async def create_ship_request(departure_date: str,
 	shipping_address: str,
 	type: str,
 	user_id: int):
-	# Parse the departure_date string to datetime object
 	departure_datetime = datetime.datetime.strptime(departure_date, '%Y-%m-%d %H:%M:%S')
 	request_id = await conn.fetchval(
 		"""
@@ -92,7 +91,6 @@ async def get_shipments(user_id: int, role: str) -> list[dict]:
 	shipments = []
 	for row in res:
 		shipment = dict(row)
-		# Convert datetime to string for frontend
 		if shipment['departure_date']:
 			shipment['departure_date'] = shipment['departure_date'].strftime('%Y-%m-%d %H:%M:%S')
 		if shipment['approved_at']:

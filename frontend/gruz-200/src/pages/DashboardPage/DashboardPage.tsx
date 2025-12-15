@@ -48,8 +48,7 @@ const DashboardPage: React.FC = () => {
               : "",
             weight: `${shipment.mass} кг`,
             dimensions: shipment.dimension,
-            type:
-              shipment.type === "regular" ? "Строительные материалы" : "Другое",
+            type: shipment.type === "regular" ? "Другое" : "Хрупкое",
             fromAddress: shipment.shipping_address,
             toAddress: shipment.dest_address,
             status: shipment.approved_at
