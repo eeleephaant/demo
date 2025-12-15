@@ -1,0 +1,174 @@
+.dashboard-page {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeIn 0.5s ease-in-out;
+
+  &__container {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 16px;
+  }
+
+  &__title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__content {
+    min-height: 300px;
+  }
+
+  &__empty {
+    text-align: center;
+    color: #666;
+    font-size: 18px;
+    margin: 40px 0;
+  }
+
+  &__orders {
+    display: grid;
+    gap: 16px;
+  }
+}
+
+.order-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  background-color: #fafafa;
+  transition: all 0.3s ease;
+  animation: slideIn 0.4s ease-out;
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+  }
+
+  &__status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+
+    &--на-рассмотрении {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    &--одобрено {
+      background-color: #d1ecf1;
+      color: #0c5460;
+    }
+
+    &--отклонено {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+  }
+
+  &__details {
+    p {
+      margin: 8px 0;
+      color: #555;
+      line-height: 1.5;
+
+      strong {
+        color: #333;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-page {
+    padding: 16px;
+
+    &__container {
+      padding: 16px;
+    }
+
+    &__header {
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+
+    &__title {
+      font-size: 24px;
+    }
+
+    &__actions {
+      flex-direction: column;
+      width: 100%;
+    }
+  }
+
+  .order-card {
+    padding: 16px;
+
+    &__header {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    &__title {
+      font-size: 18px;
+    }
+  }
+}

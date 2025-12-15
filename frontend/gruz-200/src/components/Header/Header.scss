@@ -1,0 +1,124 @@
+.header {
+  background-color: var(--primary-color);
+  color: white;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+  }
+
+  &__logo {
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    color: white;
+    transition: var(--transition);
+
+    &:hover {
+      opacity: 0.8;
+      transform: scale(1.02);
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  &__link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    position: relative;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: white;
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    &:hover::after {
+      width: 100%;
+    }
+  }
+
+  &__user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  &__user-name {
+    font-weight: 500;
+  }
+
+  &__logout {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: #c82333;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 12px 16px;
+
+    &__container {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    &__nav {
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    &__logo {
+      font-size: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    &__nav {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    &__link {
+      padding: 6px 8px;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  background-color: #f8f9fa;
+  padding: 20px;
+
+  &__container {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+}
